@@ -1,176 +1,408 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yusuf Febrian Shiddiq — S1 Teknik Komputer</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(to bottom, #000, #111, #0a0a0a);
-      color: #eee;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid #222;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 24px;
-      z-index: 1000;
-    }
-    header a {
-      color: #fff;
-      text-decoration: none;
-      margin: 0 8px;
-      font-weight: 500;
-    }
-    .hero {
-      position: relative;
-      text-align: left;
-      padding: 80px 20px;
-      background: url('img/yusuf.jpg') center/cover no-repeat;
-    }
-    .hero h1 { font-size: 42px; margin: 0; }
-    .hero span { color: #e11; display: block; margin-top: 8px; font-size: 22px; }
-    .btn {
-      display: inline-block;
-      background: #e11;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      margin-top: 20px;
-      text-decoration: none;
-    }
-    .section { max-width: 1000px; margin: auto; padding: 60px 20px; }
-    .grid { display: grid; gap: 20px; }
-    .skills, .projects { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-    .card {
-      background: rgba(30,30,30,0.8);
-      border: 1px solid #333;
-      padding: 16px;
-      border-radius: 16px;
-    }
-    footer {
-      border-top: 1px solid #333;
-      text-align: center;
-      padding: 20px;
-      font-size: 14px;
-      color: #aaa;
-    }
-    /* Panel slide-out */
-    #panel {
-      position: fixed;
-      top: 0; right: -100%;
-      width: 100%; max-width: 480px;
-      height: 100%;
-      background: #0a0a0a;
-      border-left: 1px solid #333;
-      transition: right 0.4s ease;
-      z-index: 2000;
-      overflow-y: auto;
-      padding: 20px;
-    }
-    #panel.open { right: 0; }
-    #panel h2 { margin-top: 0; }
-    #closePanel { cursor: pointer; float: right; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Bola Basket Dasar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f3f4f6; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .option-card:hover { transform: translateY(-2px); transition: all 0.2s; }
+    </style>
 </head>
-<body>
-  <header>
-    <div><strong>Yusuf Febrian Shiddiq  </strong></div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">Tentang</a>
-      <a href="#skills">Skill</a>
-      <a href="#projects">Project</a>
-      <a href="#contact">Kontak</a>
-      <a href="javascript:void(0)" onclick="openPanel()">Buka Panel</a>
-    </nav>
-  </header>
+<body class="min-h-screen flex flex-col">
 
-  <section class="hero" id="home">
-    <h1>Yusuf Febrian Shiddiq</h1>
-    <span>Streamer & Mahasiswa — Telkom University</span>
-    <p>Fokus di Matdis, C Programming, dan streaming Roblox, Minecraft dan Valorant.</p>
-    <a href="#projects" class="btn">Lihat Project</a>
-    <a href="https://linktr.ee/yusuffebrianshiddiq" target="_blank" class="btn" style="background:#333;">Linktree</a>
-  </section>
+    <!-- Header -->
+    <header class="bg-orange-600 text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-basketball-ball"></i> BasketMaster Academy
+            </h1>
+            <div id="user-badge" class="hidden text-sm bg-orange-700 px-4 py-1.5 rounded-full font-medium">
+                <i class="fas fa-user-circle mr-1"></i> <span id="badge-name">Siswa</span> (<span id="badge-class">Kelas</span>)
+            </div>
+            <div id="quiz-progress" class="hidden text-sm font-semibold bg-orange-800 px-4 py-1.5 rounded-full">
+                Soal <span id="current-q-num">1</span> / 10
+            </div>
+        </div>
+    </header>
 
-  <section id="about" class="section">
-    <h2>Tentang Saya</h2>
-    <p>Mahasiswa Teknik Komputer yang senang ngulik UI, optimasi stream, dan troubleshooting perangkat. Di waktu senggang bikin overlay dan intro buat kanal sendiri.</p>
-    <ul>
-      <li>Platform: YouTube, TikTok, Instagram</li>
-      <li>Fokus: C, Kalkulus 2, Matdis</li>
-      <li>Rig: Victus 16 RTX 4060 • Ryzen 5 8645HS</li>
-      <li>Gaya: Clean</li>
-    </ul>
-  </section>
+    <main class="container mx-auto px-4 py-8 flex-grow max-w-4xl">
+        
+        <!-- SECTION 1: MATERI & DATA DIRI -->
+        <section id="study-section" class="fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+                <div class="bg-orange-500 h-48 flex items-center justify-center">
+                    <i class="fas fa-book-open text-white text-7xl"></i>
+                </div>
+                <div class="p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-orange-200 pb-2">Materi Dasar Bola Basket</h2>
+                    
+                    <div class="space-y-6 text-gray-700 leading-relaxed">
+                        <div>
+                            <h3 class="text-xl font-semibold text-orange-600 mb-2">1. Apa itu Bola Basket?</h3>
+                            <p>Bola basket adalah olahraga bola berkelompok yang terdiri atas dua tim beranggotakan masing-masing lima orang yang bertanding mencetak poin dengan memasukkan bola ke dalam keranjang lawan.</p>
+                        </div>
 
-  <section id="skills" class="section">
-    <h2>Skill & Tools</h2>      
-    <div class="grid skills">
-      <div class="card">C / Algoritma</div>
-      <div class="card">Kalkulus & Diskrit</div>
-      <div class="card">Streaming (CDID, Roblox)</div>
-      <div class="card">Video Intro & Overlay</div>
-      <div class="card">UI Clean</div>
-      <div class="card">Tech Support Windows/Linux</div>
-    </div>
-  </section>
+                        <div>
+                            <h3 class="text-xl font-semibold text-orange-600 mb-2">2. Teknik Dasar (Skills)</h3>
+                            <ul class="list-disc ml-6 space-y-2">
+                                <li><strong>Dribbling:</strong> Menggiring bola dengan memantulkannya ke lantai menggunakan satu tangan.</li>
+                                <li><strong>Passing:</strong> Mengoper bola (Chest Pass/Dada, Bounce Pass/Pantul, Overhead Pass/Atas Kepala).</li>
+                                <li><strong>Shooting:</strong> Menembakkan bola ke arah ring untuk mencetak poin.</li>
+                                <li><strong>Lay-up:</strong> Tembakan sambil melompat yang dilakukan dekat dengan ring setelah melangkah dua kali.</li>
+                            </ul>
+                        </div>
 
-  <section id="projects" class="section">
-    <h2>Project Terbaru</h2>
-    <div class="grid projects">
-      <div class="card"><strong>UCUP RUN DIESEL — Intro Animasi</strong><p>Transisi ke UCUP ROLEPLAY & UCUP CarMeet</p></div>
-      <div class="card"><strong>Overlay Stream — Roblox</strong><p>Tema merah / hitam / abu, layout clean</p></div>
-      <div class="card"><strong>Absensi Mahasiswa (Web)</strong><p>Latihan CRUD + autentikasi sederhana</p></div>
-    </div>
-  </section>
+                        <div>
+                            <h3 class="text-xl font-semibold text-orange-600 mb-2">3. Peraturan & Poin</h3>
+                            <ul class="list-disc ml-6 space-y-2">
+                                <li><strong>Tembakan Bebas (Free Throw):</strong> Bernilai 1 poin.</li>
+                                <li><strong>Tembakan dalam garis area:</strong> Bernilai 2 poin.</li>
+                                <li><strong>Tembakan luar garis lengkung (Three Point Line):</strong> Bernilai 3 poin.</li>
+                                <li><strong>Traveling:</strong> Pelanggaran karena membawa bola berjalan lebih dari dua langkah tanpa mendribble.</li>
+                                <li><strong>Double Dribble:</strong> Pelanggaran karena mendribble bola kembali setelah sebelumnya berhenti memegang bola dengan kedua tangan.</li>
+                            </ul>
+                        </div>
+                    </div>
 
-  <section id="contact" class="section">
-    <h2>Kontak</h2>
-    <p>Siap kolaborasi project, overlay, atau bantuan setup streaming.</p>
-    <form onsubmit="event.preventDefault(); alert('Pesan terkirim (simulasi)');">
-      <input type="text" placeholder="Nama" required style="width:100%;padding:8px;margin:4px 0;">
-      <input type="email" placeholder="Email" required style="width:100%;padding:8px;margin:4px 0;">
-      <textarea placeholder="Pesan" required style="width:100%;padding:8px;margin:4px 0;"></textarea>
-      <button type="submit" class="btn">Kirim</button>
-    </form>
-  </section>
+                    <!-- Form Data Diri Siswa -->
+                    <div class="mt-10 p-6 bg-orange-50 rounded-xl border border-orange-200">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-id-card text-orange-600"></i> Data Diri Siswa
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                                <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                                <select id="student-class" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="1A">Kelas 1A</option>
+                                    <option value="1B">Kelas 1B</option>
+                                    <option value="1C">Kelas 1C</option>
+                                    <option value="1D">Kelas 1D</option>
+                                    <option value="1E">Kelas 1E</option>
+                                    <option value="2A">Kelas 2A</option>
+                                    <option value="2B">Kelas 2B</option>
+                                    <option value="2C">Kelas 2C</option>
+                                    <option value="2D">Kelas 2D</option>
+                                    <option value="2E">Kelas 2E</option>
+                                </select>
+                            </div>
+                        </div>
 
-  <footer>
-    © <span id="year"></span> Yusuf Febrian Shiddiq — All rights reserved.
-  </footer>
+                        <!-- Error Message -->
+                        <div id="form-error" class="hidden mb-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-exclamation-circle"></i> Mohon isi Nama Lengkap dan Pilih Kelas sebelum memulai kuis!
+                        </div>
 
-  <!-- Panel Slide Out -->
-  <aside id="panel">
-    <span id="closePanel">❌</span>
-    <h2>Portofolio Yusuf</h2>
-    <div class="card">UCUP RUN DIESEL Intro Animasi</div>
-    <div class="card">Overlay Stream Roblox</div>
-    <div class="card">Absensi Mahasiswa Web</div>
-    <h3>Link Cepat</h3>
-    <p><a href="https://www.youtube.com/@ucupjagoo" target="_blank">YouTube</a></p>
-    <p><a href="https://www.instagram.com/yusuffebrianshiddiq_/     " target="_blank">Instagram</a></p>
-    <p><a href="https://www.tiktok.com/@yusuffebrianshiddiq_?is_from_webapp=1&sender_device=pc" target="_blank">TikTok</a></p>
-  </aside>
+                        <p class="text-xs text-gray-500 italic mb-4">
+                            * Pastikan data sudah sesuai. Nilai kamu akan otomatis dikirimkan ke Discord/guru kelas masing-masing setelah kuis selesai.
+                        </p>
+                        
+                        <button id="btn-start-quiz" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-4 rounded-xl shadow-lg transition duration-300 transform hover:scale-[1.01] flex items-center justify-center gap-2">
+                            <i class="fas fa-play-circle text-lg"></i> MULAI KUIS SEKARANG
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const panel = document.getElementById('panel');
-    function openPanel(){ panel.classList.add('open'); }
-    document.getElementById('closePanel').onclick = () => panel.classList.remove('open');
-    // Keyboard shortcut: tekan P untuk toggle panel
-    window.addEventListener('keydown', (e)=>{
-      if(e.key.toLowerCase()==='p') panel.classList.toggle('open');
-    });
-  </script>
+        <!-- Modal Konfirmasi Mulai Kuis -->
+        <div id="confirm-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center transform transition-all">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-orange-600 text-2xl">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Apakah Kamu Yakin?</h3>
+                <p class="text-gray-600 text-sm mb-6">Kamu tidak bisa kembali ke halaman materi setelah kuis dimulai. Pastikan kamu sudah membaca dan memahami seluruh materi.</p>
+                <div class="flex gap-3">
+                    <button id="btn-modal-cancel" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition">Batal</button>
+                    <button id="btn-modal-confirm" class="flex-1 py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition">Ya, Mulai Kuis</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: QUIZ -->
+        <section id="quiz-section" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <div id="question-container">
+                    <h2 id="question-text" class="text-2xl font-bold text-gray-800 mb-8">Memuat soal...</h2>
+                    <div id="options-grid" class="grid grid-cols-1 gap-4">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: RESULT -->
+        <section id="result-section" class="hidden fade-in text-center">
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div id="result-icon" class="mb-4">
+                    <!-- Icon based on score -->
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-1">Kuis Selesai!</h2>
+                <p id="student-result-info" class="text-lg text-gray-600 font-medium mb-6"></p>
+                
+                <p class="text-gray-500 text-sm mb-2 uppercase tracking-wide font-semibold">Skor Akhir Kamu</p>
+                <div class="inline-block bg-orange-600 text-white text-6xl font-black px-10 py-5 rounded-3xl shadow-xl mb-6">
+                    <span id="final-score">0</span>
+                </div>
+                
+                <p id="result-message" class="text-lg text-gray-700 mb-6 italic"></p>
+
+                <!-- Status Pengiriman Webhook Discord -->
+                <div id="webhook-status" class="mb-8 p-4 rounded-xl border bg-gray-50 text-gray-700 text-sm flex items-center justify-center gap-3">
+                    <i id="status-icon" class="fas fa-spinner fa-spin text-orange-600 text-lg"></i>
+                    <span id="status-text">Mengirimkan nilai ke Discord kelas...</span>
+                </div>
+
+                <button onclick="location.reload()" class="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-8 rounded-xl transition duration-300">
+                    <i class="fas fa-redo mr-2"></i> Pelajari Ulang Materi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-6 text-center text-gray-500 text-sm">
+        &copy; 2024 BasketMaster Academy - Belajar Dasar Bola Basket
+    </footer>
+
+    <script>
+        // Mapping Discord Webhooks berdasarkan Kelas
+        const classWebhooks = {
+            "1A": "https://discord.com/api/webhooks/1533822253488144556/QFdUxDIfPCCXsNXjUnEt0BXDKEm0uFdFa4KIXqbvJdVJYjytBipaZ0JWJTLjDovL0Hdt",
+            "1B": "https://discord.com/api/webhooks/1533822294429011981/hz9rKC1UigZJ_yjoPKkVOJr7ua5TIwGO2qHvXTxcUMLNDmE5YXHlOAo1k61NfAAHSwwO",
+            "1C": "https://discord.com/api/webhooks/1533822425354080256/k3pvqi401LphUnIlPy63yxyxEHnyGbhUnmh1RerUI8a7kxssZZIHxtAMKcJ8LX3W7Zjw",
+            "1D": "https://discord.com/api/webhooks/1533822466315518024/hfeoUGGIBqT0KujjikTDHV3XGz8_XKFW8kFpixvO77m-bl0ZN-ZOX0ZWh9j4m9oECulZ",
+            "1E": "https://discord.com/api/webhooks/1533822512872296518/23GfHZuSY2-2aht-YNGXg_KlwXKU56Wk8u82ii6uaV2Pt2x8Tc7LGhxuwXwlaBH-3yXx",
+            "2A": "https://discord.com/api/webhooks/1533822517146550313/7whPj3inDgmln55lBjx8Vh5Bs0-BFcfimKkabQgmRtDEjgDnfsYp1q6bghNcXx0MLxJS",
+            "2B": "https://discord.com/api/webhooks/1533822635455152179/JM6lfVoMbvcy6oD6e-5TDl4aUv-lc57dg_RXBPcFMypRvpPj8NzLXFfBzlTB4O5NfEGK",
+            "2C": "https://discord.com/api/webhooks/1533822693198266368/SXzaMlgxynryjMqNRKetkf1qNb3ZtBgkJqViESr4X1fGJ60ruS1P0bzoAaRdAw983vzQ",
+            "2D": "https://discord.com/api/webhooks/1533822743387050176/Wqlo1rnY5JDuqlzkPPMdL0Wc0Ttw9cAFuS_USlfJ_mUKO7YyqwZ0MpjD3gRlT7QRr6rv",
+            "2E": "https://discord.com/api/webhooks/1533822779672236033/iXyj51P4Ac5oaCu-swZswQ1ULLqDGddtsARMm_PeVeJQCpL3ydx8sJgsjXJf4kITC36r"
+        };
+
+        const questions = [
+            {
+                q: "Berapa jumlah pemain dalam satu tim bola basket yang berada di lapangan?",
+                options: ["4 Orang", "5 Orang", "6 Orang", "11 Orang"],
+                correct: 1
+            },
+            {
+                q: "Apa nama pelanggaran jika pemain membawa bola berjalan lebih dari dua langkah tanpa memantulkannya (dribble)?",
+                options: ["Double Dribble", "Offside", "Traveling", "Foul"],
+                correct: 2
+            },
+            {
+                q: "Tembakan yang dilakukan tepat di bawah ring setelah melangkah dua kali disebut...",
+                options: ["Jump Shot", "Lay-up", "Free Throw", "Three Point"],
+                correct: 1
+            },
+            {
+                q: "Berapa poin yang didapat dari satu tembakan bebas (Free Throw)?",
+                options: ["1 Poin", "2 Poin", "3 Poin", "Tidak dapat poin"],
+                correct: 0
+            },
+            {
+                q: "Operan yang dilakukan dengan memantulkan bola ke lantai terlebih dahulu disebut...",
+                options: ["Chest Pass", "Overhead Pass", "Bounce Pass", "Long Pass"],
+                correct: 2
+            },
+            {
+                q: "Jika pemain menembak bola dari luar garis lengkung (area jauh), berapa poin yang didapat?",
+                options: ["1 Poin", "2 Poin", "3 Poin", "4 Poin"],
+                correct: 2
+            },
+            {
+                q: "Apa yang dimaksud dengan Double Dribble?",
+                options: ["Membawa bola lari", "Mendribble kembali setelah berhenti memegang bola", "Menendang bola sengaja", "Memukul lawan saat membawa bola"],
+                correct: 1
+            },
+            {
+                q: "Teknik dasar memantul-mantulkan bola ke lantai menggunakan satu tangan disebut...",
+                options: ["Shooting", "Passing", "Dribbling", "Blocking"],
+                correct: 2
+            },
+            {
+                q: "Operan yang dilakukan dengan posisi bola di depan dada disebut...",
+                options: ["Chest Pass", "Overhead Pass", "Bounce Pass", "Back Pass"],
+                correct: 0
+            },
+            {
+                q: "Pencipta permainan bola basket pertama kali adalah...",
+                options: ["Michael Jordan", "James Naismith", "Kobe Bryant", "Stephen Curry"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let studentName = "";
+        let studentClass = "";
+
+        const studySection = document.getElementById('study-section');
+        const quizSection = document.getElementById('quiz-section');
+        const resultSection = document.getElementById('result-section');
+        const progressDiv = document.getElementById('quiz-progress');
+        const userBadge = document.getElementById('user-badge');
+        const btnStartQuiz = document.getElementById('btn-start-quiz');
+        const formError = document.getElementById('form-error');
+        
+        const confirmModal = document.getElementById('confirm-modal');
+        const btnModalCancel = document.getElementById('btn-modal-cancel');
+        const btnModalConfirm = document.getElementById('btn-modal-confirm');
+
+        // Buka modal jika input valid
+        btnStartQuiz.addEventListener('click', () => {
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value;
+
+            if (!studentName || !studentClass) {
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+            confirmModal.classList.remove('hidden');
+        });
+
+        btnModalCancel.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+        });
+
+        btnModalConfirm.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            studySection.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            progressDiv.classList.remove('hidden');
+
+            document.getElementById('badge-name').innerText = studentName;
+            document.getElementById('badge-class').innerText = studentClass;
+            userBadge.classList.remove('hidden');
+
+            loadQuestion();
+        });
+
+        function loadQuestion() {
+            const qData = questions[currentQuestion];
+            document.getElementById('current-q-num').innerText = currentQuestion + 1;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            qData.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-card w-full text-left p-5 border-2 border-gray-100 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition font-medium text-gray-700 flex items-center gap-4";
+                btn.innerHTML = `
+                    <span class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center font-bold text-orange-600">${String.fromCharCode(65 + index)}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => handleAnswer(index);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (selectedIndex === questions[currentQuestion].correct) {
+                score += 10;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizSection.classList.add('hidden');
+            progressDiv.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+            
+            document.getElementById('student-result-info').innerText = `${studentName} - Kelas ${studentClass}`;
+            document.getElementById('final-score').innerText = score;
+            
+            const msgEl = document.getElementById('result-message');
+            const iconEl = document.getElementById('result-icon');
+
+            if (score === 100) {
+                iconEl.innerHTML = '<i class="fas fa-trophy text-yellow-400 text-8xl"></i>';
+                msgEl.innerText = "Luar biasa! Kamu menguasai semua materi dengan sempurna!";
+            } else if (score >= 70) {
+                iconEl.innerHTML = '<i class="fas fa-star text-orange-400 text-8xl"></i>';
+                msgEl.innerText = "Bagus sekali! Kamu sudah memahami dasar-dasar basket dengan baik.";
+            } else {
+                iconEl.innerHTML = '<i class="fas fa-book text-gray-400 text-8xl"></i>';
+                msgEl.innerText = "Tetap semangat! Coba baca lagi materinya dan tingkatkan skormu.";
+            }
+
+            // Kirim Hasil ke Discord Webhook
+            sendResultToDiscord(studentName, studentClass, score);
+        }
+
+        async function sendResultToDiscord(name, classGroup, finalScore) {
+            const webhookUrl = classWebhooks[classGroup];
+            const statusBox = document.getElementById('webhook-status');
+            const statusIcon = document.getElementById('status-icon');
+            const statusText = document.getElementById('status-text');
+
+            if (!webhookUrl) {
+                statusBox.className = "mb-8 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 text-sm flex items-center justify-center gap-3";
+                statusIcon.className = "fas fa-exclamation-circle text-red-600 text-lg";
+                statusText.innerText = "Webhook untuk kelas ini tidak ditemukan.";
+                return;
+            }
+
+            const isPassed = finalScore >= 70;
+            const payload = {
+                embeds: [
+                    {
+                        title: "🏀 Laporan Hasil Kuis BasketMaster Academy",
+                        color: isPassed ? 3066993 : 15158332, // Hijau jika Lulus, Merah jika Perlu Belajar
+                        fields: [
+                            { name: "Nama Siswa", value: name, inline: true },
+                            { name: "Kelas", value: `Kelas ${classGroup}`, inline: true },
+                            { name: "Skor Akhir", value: `${finalScore} / 100`, inline: true },
+                            { name: "Status", value: isPassed ? "✅ LULUS" : "⚠️ PERLU PELAJARAN ULANG", inline: true },
+                            { name: "Waktu Selesai", value: new Date().toLocaleString('id-ID'), inline: false }
+                        ],
+                        footer: { text: "BasketMaster Academy - Automated Score Bot" }
+                    }
+                ]
+            };
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok || response.status === 204) {
+                    statusBox.className = "mb-8 p-4 rounded-xl border border-green-200 bg-green-50 text-green-800 text-sm flex items-center justify-center gap-3";
+                    statusIcon.className = "fas fa-check-circle text-green-600 text-lg";
+                    statusText.innerText = `Nilai berhasil terkirim ke Discord Kelas ${classGroup}!`;
+                } else {
+                    throw new Error("Gagal mengirim payload ke webhook.");
+                }
+            } catch (err) {
+                statusBox.className = "mb-8 p-4 rounded-xl border border-red-200 bg-red-50 text-red-800 text-sm flex items-center justify-center gap-3";
+                statusIcon.className = "fas fa-exclamation-circle text-red-600 text-lg";
+                statusText.innerText = "Gagal mengirim nilai ke Discord. Silakan periksa koneksi internet.";
+            }
+        }
+    </script>
 </body>
 </html>
